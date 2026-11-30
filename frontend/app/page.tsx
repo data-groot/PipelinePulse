@@ -12,11 +12,39 @@ import {
   Clock3,
   Database,
   Eye,
+  Github,
   ShieldCheck,
   Sparkles,
   Waves,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import {
+  Magnetic,
+  Marquee,
+  Reveal,
+  RiseIn,
+  StaggerGroup,
+  StaggerItem,
+  WordReveal,
+} from '@/components/landing-motion';
+import Starfield from '@/components/Starfield';
+
+const GITHUB_URL = 'https://github.com/data-groot/PipelinePulse';
+
+const STACK_ITEMS = [
+  'FastAPI',
+  'Next.js 16',
+  'PostgreSQL',
+  'Cloud Run',
+  'Cloud Scheduler',
+  'SQLAlchemy',
+  'TanStack Query',
+  'Three.js',
+  'Tailwind v4',
+  'Python 3.12',
+  'TypeScript',
+  'Docker',
+];
 
 const VoxelControlRoom = dynamic(() => import('@/components/VoxelControlRoom'), {
   ssr: false,
@@ -217,7 +245,7 @@ function DashboardPanel() {
               <div className="gauge-ring">
                 <span>98</span>
               </div>
-              <label>Quality score</label>
+              <label>Quality</label>
             </div>
             <div className="gauge">
               <div className="gauge-ring secondary">
@@ -253,36 +281,15 @@ export default function HomePage() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: '0px',
-      threshold: 0.1,
-    };
-
-    const handleIntersect = (entries: IntersectionObserverEntry[], observer: IntersectionObserver) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(handleIntersect, observerOptions);
-    const sections = document.querySelectorAll('.section-fade-in');
-    sections.forEach((section) => observer.observe(section));
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <main className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} landing-shell`}>
       <div className="landing-background" aria-hidden="true">
         <div className="landing-orb orb-left" />
         <div className="landing-orb orb-right" />
-        <div className="landing-grid" />
+        <div className="landing-orb orb-bottom" />
       </div>
+
+      <Starfield />
 
       <nav className={`landing-nav fixed top-0 left-0 right-0 z-50 ${scrolled ? 'nav-scrolled' : ''}`}>
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -316,26 +323,36 @@ export default function HomePage() {
                 key={label}
                 type="button"
                 onClick={() => id ? scrollTo(id) : window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="text-sm text-gray-400 hover:text-emerald-400 transition-colors font-mono uppercase tracking-wider bg-transparent border-0 cursor-pointer"
+                className="text-sm text-gray-400 hover:text-violet-300 transition-colors font-mono uppercase tracking-wider bg-transparent border-0 cursor-pointer"
               >
                 {label}
               </button>
             ))}
           </div>
 
-          {/* Auth actions */}
-          <div className="flex items-center gap-3">
+          {/* Actions */}
+          <div className="flex items-center gap-6">
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View source on GitHub"
+              className="flex items-center gap-2 text-sm text-gray-300 hover:text-violet-300 transition-colors font-mono uppercase tracking-wider"
+            >
+              <Github size={16} />
+              GitHub
+            </a>
             <Link
               href="/login"
-              className="text-sm text-gray-300 hover:text-emerald-400 transition-colors font-mono uppercase tracking-wider"
+              className="text-sm text-gray-300 hover:text-violet-300 transition-colors font-mono uppercase tracking-wider"
             >
               Log in
             </Link>
             <Link
               href="/signup"
-              className="text-sm font-mono uppercase tracking-wider px-4 py-2 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition-colors"
+              className="text-sm font-mono uppercase tracking-wider px-4 py-2 rounded-lg bg-violet-500/15 border border-violet-400/40 text-violet-200 hover:bg-violet-500/25 transition-colors"
             >
-              Get started
+              Try the demo
             </Link>
           </div>
 
@@ -355,15 +372,14 @@ export default function HomePage() {
         {/* Text — left column */}
         <div className="absolute z-20 top-[15%] left-[5%] space-y-6" style={{ maxWidth: '42%' }}>
 
-          <div className="inline-block">
+          <Reveal delay={0.05} y={16} className="inline-block">
             <span className="eyebrow">
               <span className="eyebrow-dot" />
-              LIVE PLATFORM · DATA ENGINEERING
+              OPEN SOURCE · DATA ENGINEERING
             </span>
-          </div>
+          </Reveal>
 
           <h1
-            className="animate-fade-in-up"
             style={{
               marginTop: '1rem',
               fontFamily: 'var(--font-space-grotesk), sans-serif',
@@ -375,36 +391,46 @@ export default function HomePage() {
               textTransform: 'uppercase',
             }}
           >
-            A cinematic control room for{' '}
-            <span className="gradient-shimmer" style={{
-              background: 'linear-gradient(90deg, #36e2b8 0%, #0eb5c8 40%, #7fd8ff 60%, #36e2b8 100%)',
-              backgroundSize: '200% 100%',
-              WebkitBackgroundClip: 'text',
-              backgroundClip: 'text',
-              color: 'transparent',
-            }}>
+            <WordReveal text="A cinematic control room for" delay={0.15} />{' '}
+            <RiseIn
+              delay={0.62}
+              className="gradient-shimmer"
+              style={{
+                background: 'linear-gradient(90deg, #a78bfa 0%, #7cc8ff 35%, #4ff0c8 65%, #a78bfa 100%)',
+                backgroundSize: '200% 100%',
+                WebkitBackgroundClip: 'text',
+                backgroundClip: 'text',
+                color: 'transparent',
+              }}
+            >
               pipeline observability.
-            </span>
+            </RiseIn>
           </h1>
 
-          <p
-            className="animate-fade-in-up animation-delay-200"
-            style={{ marginTop: '1rem', color: 'rgba(214, 224, 240, 0.76)', fontSize: '1.05rem', lineHeight: 1.8, maxWidth: '30rem' }}
-          >
-            Connect a data source, pick a schedule, and watch your data move bronze → silver → gold —
-            with quality scores and live run telemetry. No Airflow, no YAML, no data team required.
-          </p>
+          <Reveal delay={0.8} y={22}>
+            <p style={{ marginTop: '1rem', color: 'rgba(214, 224, 240, 0.76)', fontSize: '1.05rem', lineHeight: 1.8, maxWidth: '30rem' }}>
+              An open-source ETL platform you can run yourself. Connect a data source, pick a
+              schedule, and watch your data move bronze → silver → gold with quality scores and
+              live run telemetry. No Airflow, no YAML.
+            </p>
+          </Reveal>
 
-          <div className="hero-actions animate-fade-in-up animation-delay-200" style={{ marginTop: '1.5rem' }}>
-            <Link href="/signup" className="primary-cta">
-              Start free
-              <ChevronRight size={16} />
-            </Link>
-            <button type="button" className="secondary-cta" style={{ cursor: 'pointer' }} onClick={() => scrollTo('how-it-works')}>
-              See the architecture
-              <ArrowRight size={16} />
-            </button>
-          </div>
+          <Reveal delay={0.95} y={22}>
+            <div className="hero-actions" style={{ marginTop: '1.5rem' }}>
+              <Magnetic>
+                <Link href="/signup" className="primary-cta">
+                  Try the live demo
+                  <ChevronRight size={16} />
+                </Link>
+              </Magnetic>
+              <Magnetic>
+                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="secondary-cta">
+                  <Github size={16} />
+                  View on GitHub
+                </a>
+              </Magnetic>
+            </div>
+          </Reveal>
 
         </div>
 
@@ -426,24 +452,29 @@ export default function HomePage() {
 
       </section>
 
-      <section id="platform" className="capability-section section-fade-in">
-        <div className="section-heading">
+      {/* ── Stack ticker ── */}
+      <Marquee items={STACK_ITEMS} />
+
+      <section id="platform" className="capability-section">
+        <Reveal className="section-heading">
           <div className="section-kicker">Interface Design</div>
           <h2>Designed as a mission-control surface for modern data workflows.</h2>
           <p>
             Each panel is intentionally designed — not auto-generated — to surface the signals a pipeline operator actually needs. Information hierarchy over decoration.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="capability-grid">
+        <StaggerGroup className="capability-grid">
           {capabilityCards.map((card) => (
-            <CapabilityCard key={card.title} {...card} />
+            <StaggerItem key={card.title}>
+              <CapabilityCard {...card} />
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </section>
 
-      <section id="solutions" className="preview-section section-fade-in">
-        <div className="preview-copy">
+      <section id="solutions" className="preview-section">
+        <Reveal className="preview-copy">
           <div className="section-kicker">UI Preview</div>
           <h2>The control center interface, built panel by panel.</h2>
           <p>
@@ -452,92 +483,114 @@ export default function HomePage() {
 
           <div className="bullet-list">
             <div><CheckCircle2 size={16} /> Pipeline health in three labeled progress bars</div>
-            <div><Clock3 size={16} /> Countdown timer to the next scheduled DAG run</div>
+            <div><Clock3 size={16} /> Countdown timer to the next scheduled run</div>
             <div><Sparkles size={16} /> Quality gauges rendered front and center</div>
           </div>
-        </div>
+        </Reveal>
 
-        <DashboardPanel />
+        <Reveal delay={0.18} y={48}>
+          <DashboardPanel />
+        </Reveal>
       </section>
 
-      <section id="pricing" className="signals-section section-fade-in">
-        <div className="section-heading compact">
+      <section id="signals" className="signals-section">
+        <Reveal className="section-heading compact">
           <div className="section-kicker">Signal Design</div>
           <h2>Three signal layers, each surfacing a different dimension of pipeline state.</h2>
-        </div>
+        </Reveal>
 
-        <div className="signals-grid">
+        <StaggerGroup className="signals-grid">
           {signalCards.map((card) => (
-            <SignalCard key={card.title} {...card} />
+            <StaggerItem key={card.title}>
+              <SignalCard {...card} />
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </section>
 
       {/* ── Architecture ── */}
-      <section id="how-it-works" className="how-section section-fade-in">
-        <div className="section-heading">
+      <section id="how-it-works" className="how-section">
+        <Reveal className="section-heading">
           <div className="section-kicker">Data Architecture</div>
           <h2>Medallion architecture — bronze to gold in three layers.</h2>
           <p>The system implements a classic medallion pattern: raw ingestion, cleaning and typing, and quality-gated daily aggregates. PipelinePulse surfaces the full lifecycle.</p>
-        </div>
-        <div className="how-steps">
-          <div className="how-step">
-            <div className="step-number">01 — Bronze</div>
-            <div className="step-icon"><Database size={20} /></div>
-            <h3>Raw ingestion</h3>
-            <p>Source data lands unchanged in the bronze layer — REST APIs, PostgreSQL tables, or CSV uploads. Every run records row counts and freshness.</p>
-          </div>
+        </Reveal>
+        <StaggerGroup className="how-steps">
+          <StaggerItem className="how-step-item">
+            <div className="how-step">
+              <div className="step-number">01 — Bronze</div>
+              <div className="step-icon"><Database size={20} /></div>
+              <h3>Raw ingestion</h3>
+              <p>Source data lands unchanged in the bronze layer — REST APIs, PostgreSQL tables, or CSV uploads. Every run records row counts and freshness.</p>
+            </div>
+          </StaggerItem>
           <div className="step-connector"><ArrowRight size={22} /></div>
-          <div className="how-step">
-            <div className="step-number">02 — Silver</div>
-            <div className="step-icon"><Activity size={20} /></div>
-            <h3>Silver transformation</h3>
-            <p>Bronze data is cleaned, deduplicated, and typed into the silver layer. Automated quality checks flag null payloads, duplicates, and stale data before they propagate downstream.</p>
-          </div>
+          <StaggerItem className="how-step-item">
+            <div className="how-step">
+              <div className="step-number">02 — Silver</div>
+              <div className="step-icon"><Activity size={20} /></div>
+              <h3>Silver transformation</h3>
+              <p>Bronze data is cleaned, deduplicated, and typed into the silver layer. Automated quality checks flag null payloads, duplicates, and stale data before they propagate downstream.</p>
+            </div>
+          </StaggerItem>
           <div className="step-connector"><ArrowRight size={22} /></div>
-          <div className="how-step">
-            <div className="step-number">03 — Gold</div>
-            <div className="step-icon"><Sparkles size={20} /></div>
-            <h3>Business-ready output</h3>
-            <p>Gold-layer datasets are scored, timestamped, and surfaced in the observability wall. Every run leaves an audit trail visible in the control room.</p>
-          </div>
-        </div>
+          <StaggerItem className="how-step-item">
+            <div className="how-step">
+              <div className="step-number">03 — Gold</div>
+              <div className="step-icon"><Sparkles size={20} /></div>
+              <h3>Business-ready output</h3>
+              <p>Gold-layer datasets are scored, timestamped, and surfaced in the observability wall. Every run leaves an audit trail visible in the control room.</p>
+            </div>
+          </StaggerItem>
+        </StaggerGroup>
       </section>
 
-      {/* ── Project CTA ── */}
-      <section className="cta-section section-fade-in">
-        <div className="cta-card">
-          <div className="section-kicker">Get Started</div>
-          <h2>Your first pipeline can be running in two minutes.</h2>
-          <p>Sign up, load the sample pipeline or connect your own source, and watch the control room light up. Built with FastAPI, Next.js, PostgreSQL, and Google Cloud Run.</p>
+      {/* ── Try it / run it ── */}
+      <section className="cta-section">
+        <Reveal className="cta-card" y={48}>
+          <div className="section-kicker">Free & Open Source</div>
+          <h2>Try it in the browser, or clone it and make it yours.</h2>
+          <p>
+            The hosted demo runs the exact code in the repo — sign up, load the sample pipeline, and
+            poke around. Want your own instance? The deployment guide walks you from git clone to a
+            live Cloud Run service in about 30 minutes.
+          </p>
           <div className="hero-actions cta-actions" style={{ marginTop: '2rem' }}>
-            <Link href="/signup" className="primary-cta">
-              Create your account
-              <ChevronRight size={16} />
-            </Link>
-            <button type="button" className="secondary-cta" style={{ cursor: 'pointer' }} onClick={() => scrollTo('how-it-works')}>
-              Review the Architecture
-              <ArrowRight size={16} />
-            </button>
+            <Magnetic>
+              <Link href="/signup" className="primary-cta">
+                Try the live demo
+                <ChevronRight size={16} />
+              </Link>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href={`${GITHUB_URL}/blob/main/DEPLOYMENT.md`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="secondary-cta"
+              >
+                Read the deployment guide
+                <ArrowRight size={16} />
+              </a>
+            </Magnetic>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ── Footer ── */}
       <footer>
-        <div className="footer-wrapper section-fade-in">
+        <Reveal className="footer-wrapper" y={24}>
           <div className="footer-inner">
             <div className="footer-brand">
               <BrandMark />
-              <p>Self-serve pipeline observability with a cinematic mission-control interface. Built with FastAPI, Next.js, PostgreSQL, and Google Cloud Run.</p>
+              <p>An open-source pipeline observability project — a cinematic mission-control interface over a real ETL engine. Built with FastAPI, Next.js, PostgreSQL, and Google Cloud Run.</p>
             </div>
             <div className="footer-col">
               <h4>Project</h4>
               <ul>
-                <li>Overview</li>
-                <li>Architecture</li>
-                <li>UI Preview</li>
-                <li>Control Room</li>
+                <li><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">Source code</a></li>
+                <li><a href={`${GITHUB_URL}/blob/main/DEPLOYMENT.md`} target="_blank" rel="noopener noreferrer">Deployment guide</a></li>
+                <li><a href={`${GITHUB_URL}/issues`} target="_blank" rel="noopener noreferrer">Issues & ideas</a></li>
               </ul>
             </div>
             <div className="footer-col">
@@ -552,16 +605,15 @@ export default function HomePage() {
             <div className="footer-col">
               <h4>Connect</h4>
               <ul>
-                <li>GitHub</li>
-                <li>Portfolio</li>
-                <li>Contact</li>
+                <li><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://krishnamihir.dev" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
               </ul>
             </div>
           </div>
           <div className="footer-bottom">
-            <span>PipelinePulse — pipeline observability for teams without a data platform.</span>
+            <span>PipelinePulse — an open-source pipeline observability project. Fork it, run it, improve it.</span>
           </div>
-        </div>
+        </Reveal>
       </footer>
 
       <style jsx global>{`
@@ -570,10 +622,14 @@ export default function HomePage() {
           min-height: 100vh;
           overflow: clip;
           background:
-            radial-gradient(circle at 68% 55%, rgba(30, 160, 200, 0.10), transparent 32%),
-            radial-gradient(circle at 20% 65%, rgba(20, 107, 255, 0.09), transparent 28%),
-            linear-gradient(180deg, #040815 0%, #050c1a 30%, #060c1b 60%, #07101e 100%);
+            radial-gradient(circle at 70% 20%, rgba(110, 84, 255, 0.10), transparent 34%),
+            radial-gradient(circle at 18% 70%, rgba(38, 118, 255, 0.08), transparent 30%),
+            linear-gradient(180deg, #030409 0%, #05060f 35%, #060714 65%, #070816 100%);
           color: #f5f7fb;
+        }
+        .landing-shell > *:not(.landing-background) {
+          position: relative;
+          z-index: 1;
         }
 
         .landing-background {
@@ -590,31 +646,29 @@ export default function HomePage() {
           opacity: 0.7;
         }
 
+        /* Nebula glows floating behind the starfield */
         .orb-left {
           top: 10rem;
           left: -6rem;
-          width: 22rem;
-          height: 22rem;
-          background: rgba(21, 98, 255, 0.2);
+          width: 26rem;
+          height: 26rem;
+          background: rgba(124, 92, 255, 0.16);
         }
 
         .orb-right {
           top: 2rem;
           right: -4rem;
-          width: 28rem;
-          height: 28rem;
-          background: rgba(48, 214, 173, 0.18);
+          width: 30rem;
+          height: 30rem;
+          background: rgba(46, 134, 255, 0.13);
         }
 
-        .landing-grid {
-          position: absolute;
-          inset: 0;
-          background-image:
-            linear-gradient(to right, rgba(84, 116, 180, 0.06) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(84, 116, 180, 0.04) 1px, transparent 1px);
-          background-size: 72px 72px;
-          mask-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.9) 15%, rgba(0, 0, 0, 0.9) 75%, transparent);
-          opacity: 0.45;
+        .orb-bottom {
+          bottom: -10rem;
+          left: 35%;
+          width: 34rem;
+          height: 24rem;
+          background: rgba(79, 240, 200, 0.07);
         }
 
         .site-header {
@@ -751,9 +805,9 @@ export default function HomePage() {
           gap: 0.6rem;
           padding: 0.45rem 0.85rem;
           border-radius: 999px;
-          border: 1px solid rgba(50, 214, 173, 0.25);
-          background: rgba(10, 28, 33, 0.5);
-          color: #6eedc0;
+          border: 1px solid rgba(147, 122, 255, 0.3);
+          background: rgba(20, 16, 44, 0.5);
+          color: #b8a4ff;
           font-family: var(--font-jetbrains), monospace;
           font-size: 0.78rem;
           letter-spacing: 0.14em;
@@ -826,9 +880,9 @@ export default function HomePage() {
           position: relative;
           overflow: hidden;
           padding: 0.95rem 1.4rem;
-          color: #041610;
-          background: linear-gradient(135deg, #2cff98 0%, #22d6a2 58%, #18b7af 100%);
-          box-shadow: 0 18px 50px rgba(34, 214, 162, 0.28);
+          color: #06040f;
+          background: linear-gradient(135deg, #a78bfa 0%, #6ea8ff 48%, #34e3c0 100%);
+          box-shadow: 0 18px 50px rgba(124, 92, 255, 0.3);
         }
 
         .primary-cta::after {
@@ -848,7 +902,7 @@ export default function HomePage() {
         }
 
         .primary-cta:hover {
-          box-shadow: 0 20px 60px rgba(34, 214, 162, 0.45);
+          box-shadow: 0 20px 60px rgba(124, 92, 255, 0.5), 0 0 30px rgba(79, 240, 200, 0.2);
         }
 
         .primary-cta:hover,
@@ -1019,7 +1073,7 @@ export default function HomePage() {
           left: 12%;
           right: 12%;
           height: 1px;
-          background: linear-gradient(90deg, transparent, rgba(54, 226, 184, 0.55), transparent);
+          background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.6), rgba(79, 240, 200, 0.4), transparent);
           opacity: 0;
           transition: opacity 260ms ease;
         }
@@ -1027,8 +1081,8 @@ export default function HomePage() {
         .capability-card:hover,
         .signal-card:hover {
           transform: translateY(-6px);
-          border-color: rgba(54, 226, 184, 0.35);
-          box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3), 0 0 40px rgba(34, 214, 162, 0.09);
+          border-color: rgba(147, 122, 255, 0.4);
+          box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3), 0 0 44px rgba(124, 92, 255, 0.13);
         }
 
         .capability-card:hover::before,
@@ -1133,7 +1187,7 @@ export default function HomePage() {
 
         .dashboard-grid {
           display: grid;
-          grid-template-columns: 1.15fr 0.78fr 0.74fr;
+          grid-template-columns: 1.05fr 0.95fr 1fr;
           gap: 0.9rem;
         }
 
@@ -1197,16 +1251,19 @@ export default function HomePage() {
         .panel-stat {
           margin-top: 0.8rem;
           font-family: var(--font-space-grotesk), sans-serif;
-          font-size: 4.2rem;
+          font-size: 3.1rem;
           line-height: 0.9;
-          letter-spacing: -0.08em;
+          letter-spacing: -0.06em;
           color: #4cf0be;
         }
 
         .panel-substat {
           margin-top: 0.35rem;
           color: rgba(186, 200, 223, 0.72);
-          font-size: 0.92rem;
+          font-size: 0.85rem;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
         .panel-runlist {
@@ -1214,7 +1271,13 @@ export default function HomePage() {
           gap: 0.45rem;
           margin-top: 1rem;
           color: #dce6f5;
-          font-size: 0.9rem;
+          font-size: 0.85rem;
+        }
+
+        .panel-runlist span {
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
         .panel-timer-readout {
@@ -1293,18 +1356,20 @@ export default function HomePage() {
         .gauge-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 0.9rem;
+          gap: 0.6rem;
           margin-top: 1rem;
         }
 
         .gauge {
           text-align: center;
+          min-width: 0;
         }
 
         .gauge-ring {
-          width: 5.5rem;
-          height: 5.5rem;
-          margin: 0 auto 0.65rem;
+          width: min(4.1rem, 100%);
+          aspect-ratio: 1;
+          height: auto;
+          margin: 0 auto 0.55rem;
           border-radius: 999px;
           display: grid;
           place-items: center;
@@ -1313,7 +1378,7 @@ export default function HomePage() {
             conic-gradient(#4cf0be 0deg 315deg, rgba(55, 77, 110, 0.45) 315deg 360deg);
           color: #54efc3;
           font-family: var(--font-space-grotesk), sans-serif;
-          font-size: 1.5rem;
+          font-size: 1.1rem;
           font-weight: 700;
         }
 
@@ -1326,7 +1391,8 @@ export default function HomePage() {
 
         .gauge label {
           color: rgba(185, 199, 222, 0.72);
-          font-size: 0.88rem;
+          font-size: 0.78rem;
+          white-space: nowrap;
         }
 
         .bar-chart {
@@ -1480,9 +1546,9 @@ export default function HomePage() {
           transition: background 320ms ease, border-color 320ms ease, backdrop-filter 320ms ease;
         }
         .landing-nav.nav-scrolled {
-          background: rgba(3, 7, 18, 0.72);
+          background: rgba(4, 5, 14, 0.72);
           backdrop-filter: blur(14px);
-          border-bottom-color: rgba(54, 226, 184, 0.12);
+          border-bottom-color: rgba(147, 122, 255, 0.16);
         }
 
         /* ── Headline gradient shimmer ── */
@@ -1492,6 +1558,65 @@ export default function HomePage() {
         @keyframes gradient-pan {
           0% { background-position: 0% 50%; }
           100% { background-position: 200% 50%; }
+        }
+
+        /* ── Stack marquee ── */
+        .marquee {
+          overflow: hidden;
+          padding: 1.15rem 0;
+          border-top: 1px solid rgba(125, 147, 182, 0.12);
+          border-bottom: 1px solid rgba(125, 147, 182, 0.12);
+          background: rgba(8, 14, 28, 0.45);
+          mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+          -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+        }
+        .marquee-track {
+          display: flex;
+          width: max-content;
+          animation: marquee-scroll 36s linear infinite;
+        }
+        .marquee:hover .marquee-track {
+          animation-play-state: paused;
+        }
+        .marquee-item {
+          display: inline-flex;
+          align-items: center;
+          white-space: nowrap;
+          font-family: var(--font-jetbrains), monospace;
+          font-size: 0.8rem;
+          text-transform: uppercase;
+          letter-spacing: 0.14em;
+          color: rgba(160, 186, 214, 0.6);
+        }
+        .marquee-dot {
+          margin: 0 1.6rem;
+          font-size: 0.45rem;
+          color: rgba(167, 139, 250, 0.6);
+        }
+        @keyframes marquee-scroll {
+          to { transform: translateX(-50%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .marquee-track { animation: none; }
+        }
+
+        /* ── Motion wrappers ── */
+        .how-step-item {
+          flex: 1;
+          display: flex;
+        }
+        .how-step-item .how-step {
+          flex: 1;
+        }
+
+        /* ── Footer links ── */
+        .footer-col a {
+          color: inherit;
+          text-decoration: none;
+          transition: color 180ms ease;
+        }
+        .footer-col a:hover {
+          color: #47f2bd;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1535,8 +1660,8 @@ export default function HomePage() {
 
         .how-step:hover {
           transform: translateY(-6px);
-          border-color: rgba(54, 226, 184, 0.35);
-          box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3), 0 0 40px rgba(34, 214, 162, 0.09);
+          border-color: rgba(147, 122, 255, 0.4);
+          box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3), 0 0 44px rgba(124, 92, 255, 0.13);
         }
         .step-number {
           font-family: var(--font-jetbrains), monospace;

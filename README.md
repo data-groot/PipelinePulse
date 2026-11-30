@@ -4,17 +4,19 @@
 
 No Airflow. No YAML. No data team required.
 
+**Live demo:** https://pipelinepulse-web-573829805060.us-central1.run.app
+
 ## Architecture
 
 ```
 Browser
-  └── Next.js (Vercel)
+  └── Next.js (Google Cloud Run)
         │  /api/* and /auth/* proxied via Next.js rewrites
         │  → same-origin cookies, zero CORS config
         ▼
   FastAPI (Google Cloud Run, scale-to-zero)
         │
-        ├── PostgreSQL (Neon) ── users, pipelines, runs, quality_checks
+        ├── PostgreSQL (Cloud SQL) ── users, pipelines, runs, quality_checks
         │                        bronze_rows → silver_rows → gold_daily
         │
         └── Run engine:  extract → transform → quality → record
@@ -37,9 +39,9 @@ Browser
 | Frontend | Next.js 16, TypeScript, Tailwind, shadcn/ui, TanStack Query, Recharts |
 | Backend | FastAPI, Python 3.12, SQLAlchemy 2 async, Pydantic v2 |
 | Auth | JWT in httpOnly cookie, bcrypt |
-| Database | PostgreSQL 16 (Neon in production) |
+| Database | PostgreSQL 16 (Cloud SQL in production) |
 | Scheduling | Google Cloud Scheduler → Cloud Run |
-| Hosting | Vercel (frontend) + Cloud Run (backend) — ~$0/month |
+| Hosting | Google Cloud Run (frontend + backend) + Cloud SQL — ~$10/month |
 
 ## Local Development
 
@@ -76,19 +78,7 @@ cd backend && python -m pytest
 
 ## Deployment
 
-1. **Neon** — create a free Postgres project, copy the connection string (use the `postgresql+asyncpg://` scheme).
-2. **Cloud Run** — from `backend/`:
-   ```bash
-   gcloud run deploy pipelinepulse-api --source . --region us-east4 --allow-unauthenticated \
-     --set-env-vars "DATABASE_URL=...,JWT_SECRET=...,FERNET_KEY=...,SCHEDULER_SECRET=...,COOKIE_SECURE=true"
-   ```
-3. **Cloud Scheduler** — one job, every 5 minutes, hitting the tick endpoint:
-   ```bash
-   gcloud scheduler jobs create http pipelinepulse-tick --schedule "*/5 * * * *" \
-     --uri "https://<cloud-run-url>/internal/scheduler/tick" --http-method POST \
-     --headers "X-Scheduler-Secret=<SCHEDULER_SECRET>" --location us-east4
-   ```
-4. **Vercel** — import the repo, set root directory to `frontend/`, add env var `BACKEND_URL=https://<cloud-run-url>`.
+All on Google Cloud: Cloud SQL (Postgres) + Cloud Run (backend and frontend) + Cloud Scheduler. Step-by-step guide: [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## API Surface
 
